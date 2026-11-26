@@ -1,12 +1,9 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using RosterLib.Services;
-using System.IO;
-using System.Linq;
+﻿using RosterLib.Services;
 
 namespace RosterLib.Tests
 {
 	[TestClass]
-	public class YahooServiceTests
+	public class YahooStatServiceTests
 	{
 		private const string TestXml = @"<stat-list>
   <stat id=""TESTQB01"" season=""2025"" week=""01"" qty=""12.5"" />
