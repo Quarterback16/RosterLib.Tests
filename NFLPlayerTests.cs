@@ -1,11 +1,13 @@
-﻿namespace RosterLib.Tests
+﻿using System.Runtime.Remoting.Contexts;
+
+namespace RosterLib.Tests
 {
 	[TestClass]
 	public class NFLPlayerTests
 	{
 		#region  cut Initialisation
 
-		private NFLPlayer cut;
+		private NFLPlayer? cut;
 
 		[TestInitialize]
 		public void TestInitialize()
@@ -23,7 +25,7 @@
 		[TestMethod]
 		public void TestHealthRating()
 		{
-			var result = cut.HealthRating();
+			var result = cut?.HealthRating();
 			Assert.AreEqual(expected: 0.1M, actual: result);
 		}
 
@@ -140,18 +142,18 @@
 				oppTeam.TeamCode,
 				nextGame.Season,
 				$"{(nextGame.WeekNo - 1):0#}");
-			System.Console.WriteLine(
+			Console.WriteLine(
 				lineup.DumpSecondaryToString());
-			System.Console.WriteLine(
+			Console.WriteLine(
 				lineup.DumpLineBackersToString());
-			System.Console.WriteLine(
+			Console.WriteLine(
 				lineup.DumpLinemenToString());
 		}
 
 		[TestMethod]
 		public void TestBio()
 		{
-			var result = cut.Bio;
+			var result = cut?.Bio;
 			Assert.IsFalse(string.IsNullOrEmpty(result));
 		}
 
@@ -163,6 +165,18 @@
 			Assert.IsTrue(sut.Owner != "**");
 			Console.WriteLine(
 				$"{sut.PlayerName} is owned by {sut.Owner}");
+		}
+
+		[TestMethod]
+		public void LoadPerformancesWorks()
+		{
+			var sut = new NFLPlayer("JOHNJO05");
+			sut.LoadPerformances(
+				allGames: false,
+					currSeasonOnly: true,
+					whichSeason: "2026");
+			Assert.IsNotNull(sut.PerformanceList);
+			Assert.IsNotNull(sut.TotStats);
 		}
 	}
 }
