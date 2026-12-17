@@ -16,7 +16,7 @@ namespace RosterLib.Tests
 		{
 			var tk = new TimeKeeper(clock: null);
 
-			WeekToDownload = 13;
+			WeekToDownload = 14;
 
 			Week = new NFLWeek(
 				seasonIn: tk.CurrentSeason(),
